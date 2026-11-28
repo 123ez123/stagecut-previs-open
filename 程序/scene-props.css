@@ -1,0 +1,11 @@
+#inspector .scenePropCreate{border-top:1px solid var(--border);margin-top:12px;padding-top:8px}
+#inspector .scenePropSelection{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:6px}
+#inspector .scenePropSelection>label:has(>select){display:block;min-width:0;margin:0}
+#inspector .scenePropSelection select{display:block;width:100%;margin-top:3px}
+#inspector .scenePropSelection button{min-height:29px;white-space:nowrap}
+#inspector .sceneImport{margin:4px 0;color:var(--muted);background:transparent}
+#inspector #customPropDraft[hidden]{display:none}
+#inspector #customPropDraft>label{display:block;margin:6px 0}
+#inspector #customPropDraft input{display:block;width:100%;margin-top:3px}
+#inspector #whiteboxNotice{margin:4px 0;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#inspector #whiteboxNotice:empty{display:none}

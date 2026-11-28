@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {checkWheel,readWheel,specifiedWheel} from '../程序/wheel-visibility.js';
+import {BoxGeometry,Group,Mesh,MeshBasicMaterial,PerspectiveCamera} from '../程序/node_modules/three/build/three.module.js';
+
+const root=new Group(),vehicle=new Group(),axles=new Group(),wheel=new Group();
+const box=()=>new Mesh(new BoxGeometry(),new MeshBasicMaterial());
+root.add(vehicle);vehicle.add(axles);axles.add(wheel);wheel.name='wheel_back';wheel.add(box());
+const cam=new PerspectiveCamera(45,16/9,.025,100);cam.position.set(0,0,4);cam.lookAt(0,0,0);cam.updateMatrixWorld();
+const set=new Group(),prop=new Group();root.add(set,prop);
+const stage={set,prop,cam,cast:{car:{p:vehicle,axles}}};
+const wanted=specifiedWheel({roles:[{id:'car',name:'蓝车',profile:'汽车'}]},{targetActor:'蓝车',viewSubject:'蓝车的后轮'});
+root.updateMatrixWorld(true);
+const visible=readWheel(stage,wanted);
+assert.ok(visible.visible&&visible.reached>=2);
+const blocker=box();blocker.position.z=1.3;blocker.scale.set(2,2,.1);set.add(blocker);root.updateMatrixWorld(true);
+const blocked=readWheel(stage,wanted);
+assert.ok(blocked.reached===0&&blocked.foregroundHits>=2);
+const s={id:'S',frames:48,directorCard:{previs:{checks:{occlusion:'前景车逐渐盖住轮胎'}}}};
+const r=(frame,e)=>({...e,frame});
+assert.equal(checkWheel(s,wanted,[r(0,visible),r(47,blocked)],24),null);
+assert.ok(checkWheel(s,wanted,[r(0,blocked),r(47,blocked)],24));
+assert.ok(checkWheel(s,wanted,[r(0,visible),r(47,{...blocked,inFrame:0})],24));
+s.directorCard.previs.checks.occlusion='遮挡移开，显露车轮';
+assert.ok(checkWheel(s,wanted,[r(0,blocked),r(8,visible),r(16,blocked)],24));
+assert.equal(checkWheel(s,wanted,[r(0,blocked),r(8,visible),r(13,visible)],24),null);
+s.directorCard.previs.motions=[{object:'蓝车',mode:'现实',distanceM:1,startSeconds:0,durationSeconds:1.2}];s.intent='拍到车轮刹停';
+assert.ok(checkWheel(s,wanted,[r(0,blocked),r(8,visible),r(13,visible),r(29,blocked)],24));
+console.log('通过：轮位实物可见/被挡、被挡与出画、短暂显露与持续可读、停车帧可见性。');

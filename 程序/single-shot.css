@@ -1,0 +1,47 @@
+.singleShot{
+ width:min(100%,720px);
+ margin:clamp(28px,10vh,100px) auto 36px;
+ padding:0 clamp(14px,3vw,32px);
+ color:var(--ink);
+}
+.singleShot [hidden]{display:none!important}
+.singleShot h2{margin:0 0 17px;font-size:clamp(22px,3vw,31px);font-weight:620;letter-spacing:-.04em}
+.singleShot h2 label{display:inline;color:var(--ink);font:inherit}
+.singleShot .singleComposer{
+ display:grid;gap:8px;padding:14px;
+ border:1px solid var(--border);border-radius:14px;background:var(--surface);
+}
+.singleShot .singleComposer:focus-within{border-color:var(--accent-border)}
+.singleShot .singleComposer textarea{
+ display:block;box-sizing:border-box;width:100%;min-width:0;min-height:100px;
+ margin:0;padding:6px 6px 0;border:0;border-radius:4px;
+ background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.6;resize:vertical;
+}
+.singleShot .singleComposer textarea::placeholder{color:var(--muted);opacity:.9}
+.singleShot .singleActions{display:flex;align-items:center;gap:9px}
+.singleShot .singleActions button{touch-action:manipulation;min-height:36px}
+.singleShot #singleMic{
+ display:grid;place-items:center;flex:0 0 36px;padding:0;
+ background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:50%;
+}
+.singleShot #singleMic:not(:disabled):hover{color:var(--ink);border-color:var(--muted)}
+.singleShot #singleMic[aria-pressed=true]{color:var(--accent-ink);background:var(--accent-wash);border-color:var(--accent-border)}
+.singleShot #singleStart{margin-left:auto;flex:none;min-width:80px;padding:4px 16px;border-radius:7px;font-weight:600}
+.singleShot .singleMicNote,.singleShot .singleDetail,.singleShot .singleWait{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.singleShot .singleWork{
+ display:flex;align-items:flex-start;gap:14px;margin-top:17px;padding:7px 3px;
+}
+.singleShot .singleMeter{min-width:0;flex:1}
+.singleShot .singleMeterTitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.singleShot .singleMeterTitle strong{font-weight:550;overflow-wrap:anywhere}
+.singleShot #singlePercent{color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.singleShot progress{display:block;box-sizing:border-box;width:100%;height:6px;margin-top:8px;accent-color:var(--lime)}
+.singleShot .singleDetail,.singleShot .singleWait{margin:7px 0 0}
+.singleShot .singleError{margin:12px 3px;color:var(--warning);font-size:13px;overflow-wrap:anywhere}
+.singleShot :is(button,textarea):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:480px){
+ .singleShot{margin-top:25px}
+ .singleShot .singleComposer{padding:10px}
+ .singleShot #singleMic{flex-basis:42px}
+ .singleShot .singleActions button{min-height:42px}
+}

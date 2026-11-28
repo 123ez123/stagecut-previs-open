@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+const program=new URL('../程序/',import.meta.url),require=createRequire(new URL('package.json',program));
+const template=`export {signalVisibilityIssues} from './signal-visibility.js';export * as T from 'three';`;
+const built=await require('esbuild').build({stdin:{contents:template,resolveDir:fileURLToPath(program)},bundle:true,platform:'node',format:'esm',write:false});
+const {T,signalVisibilityIssues}=await import('data:text/javascript;base64,'+Buffer.from(built.outputFiles[0].contents).toString('base64'));
+
+const name='测试信标',e=(at,kind)=>({at,kind,target:name});
+const shot={id:'X',scene:'室内',frames:25,viewSubject:name,events:[e(.5,'熄灯')]};
+const p={sets:[{id:'室内',blocks:[{id:'light',name}]}],shots:[shot],roles:[]};
+const world=new T.Scene(),set=new T.Group(),group=new T.Group(),red=new T.Group(),green=new T.Group();
+world.add(set);set.add(group);group.add(red,green);group.userData={label:name,lamps:{red,green}};
+for(const lamp of [red,green])lamp.add(new T.Mesh(new T.BoxGeometry(.3,.3,.1),new T.MeshBasicMaterial()));
+const blocker=new T.Mesh(new T.BoxGeometry(1,1,.2),new T.MeshBasicMaterial());world.add(blocker);blocker.position.z=1;
+const cam=new T.PerspectiveCamera(45,1,.01,50);cam.position.z=3;cam.updateMatrixWorld();
+const stage={world,set,cam,at:(_,s,t)=>{let current='red';for(const event of s.events)if(event.at<=t+1e-9)current=({'熄灯':'off','亮绿灯':'green','亮红灯':'red'})[event.kind];red.visible=current==='red';green.visible=current==='green';}};
+let result=signalVisibilityIssues(p,shot,stage);
+assert.equal(result.length,1);assert.equal(result[0].code,'signal-visibility');
+assert.match(result[0].msg,/第 13 帧熄灯/);assert.match(result[0].msg,/第 12 帧.*挡住/);
+blocker.visible=false;assert.deepEqual(signalVisibilityIssues(p,shot,stage),[]);
+blocker.visible=true;shot.viewSubject='画外的测试信标';assert.deepEqual(signalVisibilityIssues(p,shot,stage),[]);
+shot.viewSubject='演员反应';shot.source='测试信标灭了。';assert.deepEqual(signalVisibilityIssues(p,shot,stage),[]);
+shot.viewSubject=name;blocker.visible=false;shot.events=[e(.25,'亮绿灯'),e(.5,'亮绿灯'),e(.75,'亮绿灯')];
+result=signalVisibilityIssues(p,shot,stage);assert.equal(result.length,1);assert.equal(result[0].code,'signal-no-change');
+assert.deepEqual(result[0].eventFrames,[12,18]);
+shot.events=[e(0,'亮红灯')];assert.deepEqual(signalVisibilityIssues(p,shot,stage),[]);
+console.log('通过：使用真实相机和遮挡网格核对第13帧熄灯；公开可见、画外信标和间接台词不误报；重复亮灯按事件帧归组。');

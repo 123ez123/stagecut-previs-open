@@ -1,0 +1,39 @@
+#sequenceViews { display: inline-flex; padding: 2px; gap: 1px; background: var(--bg); border: 1px solid var(--border); border-radius: 7px; }
+#sequenceViews button { font-size: 11px; line-height: 1.35; white-space: nowrap; padding: 3px 9px; border: 0; border-radius: 4px; color: var(--muted); background: transparent; }
+#sequenceViews button[aria-pressed=true] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 3px #0003; font-weight: 650; }
+#sequenceViews button:is(:hover,:focus-visible) { color: var(--ink); }
+#boardScroller { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain; min-width: 0; }
+#boardScroller[hidden] { display: none; }
+#stagePage .timeline #boardScroller #rail {
+ width: max-content; min-width: 100%; padding: 5px; margin-left: 0; gap: 0;
+ align-items: center; min-height: 0;
+}
+#stagePage .timeline #boardScroller #rail .clip {
+ width: 114px !important; border-radius: 6px; border-top: 2px solid var(--clip-color); flex: none;
+}
+#stagePage .timeline #boardScroller #rail .clip img { height: 63px; object-fit: contain; background: var(--bg); }
+#stagePage .timeline #boardScroller #rail .clip .name { font-weight: 540; height: 19px; line-height: 19px; padding: 0 5px; }
+#stagePage .timeline #boardScroller #rail .between {
+ position: static; display: grid; place-items: center; align-self: center; flex: none;
+ width: 24px; height: 24px; margin: 0 2px; padding: 0;
+ color: var(--muted); background: transparent; border: 1px dashed var(--border); border-radius: 50%;
+ font: 15px/1 system-ui,sans-serif; opacity: 1; transform: none;
+}
+#stagePage .timeline #boardScroller #rail .between:is(:hover,:focus-visible) { color: var(--ink); border-color: var(--lime); background: var(--surface); }
+#boardScroller .edge { display: none; }
+.timeline.viewBoard:has(#voiceTrack[hidden]) #cutScroller { height: 0; overflow: hidden; visibility: hidden; }
+@media (max-height:760px) {
+ #stagePage .timeline #boardScroller #rail .clip { width: 91px !important; }
+ #stagePage .timeline #boardScroller #rail .clip img { height: 50px; }
+}
+@media (max-height:530px) {
+ #stagePage .timeline #boardScroller #rail { padding-block: 2px; }
+ #stagePage .timeline #boardScroller #rail .clip { width: 70px !important; }
+ #stagePage .timeline #boardScroller #rail .clip img { height: 38px; }
+}
+
+#stagePage .railTitle #returnToShot{min-height:22px;padding:1px 6px;background:transparent;color:var(--lime);border:0;font-size:11px;white-space:nowrap}
+#stagePage .railTitle #returnToShot:is(:hover,:focus-visible){background:var(--surface);text-decoration:underline}
+#stagePage .railTitle [hidden]{display:none}
+#boardRange{font-variant-numeric:tabular-nums;white-space:nowrap}
+#rail .clip img:not([src]){visibility:hidden}

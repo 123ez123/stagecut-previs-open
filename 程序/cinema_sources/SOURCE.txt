@@ -1,0 +1,6 @@
+资料来源：Dogwind (Dogwind221) 的 DWcinematic-whitebox
+上游仓库：https://github.com/Dogwind221/DWcinematic-whitebox
+固定版本：afbd5aad4bdf561af6164f3b3e94ac959463d73d
+原文目录：https://github.com/Dogwind221/DWcinematic-whitebox/tree/afbd5aad4bdf561af6164f3b3e94ac959463d73d/references
+许可：https://github.com/Dogwind221/DWcinematic-whitebox/blob/afbd5aad4bdf561af6164f3b3e94ac959463d73d/LICENSE
+本目录的 13 篇 Markdown 文档和 LICENSE 均保留该版本原文。文中的观看笔记、时间码及案例说明来自上游作者。各篇所引视频的链接和取样方法见原文。这里收录的是研习笔记，不含视频、音频、字幕或抽帧。

@@ -1,0 +1,72 @@
+.connectionLauncher{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.libConnectionTools{display:flex;gap:8px;align-items:center}
+#aiSettingsDialog{width:min(425px,calc(100vw - 26px));max-height:calc(100dvh - 36px);overflow:auto;padding:0;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 20px 70px #0006}
+#aiSettingsDialog::backdrop{background:#080c1280}
+#aiSettingsForm{padding:19px 21px;display:grid;gap:17px}
+.connectionHeading,.connectionVoice,.connectionFooter,.connectionLeave,.connectionKey{display:flex;align-items:center;gap:8px}
+.connectionHeading{justify-content:space-between}
+#aiSettingsHeading{font-size:18px;color:var(--ink);margin:0}
+#aiClose{border:0;background:transparent;color:var(--muted);min-width:30px;font-size:20px;padding:0 4px}
+#aiFields,#aiApiFields{padding:0;margin:0;border:0;display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px}
+#aiFields legend,.connectionVoice h3{font-size:14px;font-weight:650;color:var(--ink);margin:0;padding:0}
+#aiFields legend{margin-bottom:12px}
+#aiFields label{font-size:13px;color:var(--muted);margin:0}
+#aiFields input,#aiFields select{width:100%;min-width:0;box-sizing:border-box;margin:0;padding:7px 8px;font-size:13px}
+#aiApiFields,.connectionHint{grid-column:1/-1}
+#aiApiFields[hidden],#aiSettingsDialog [hidden]{display:none!important}
+#aiFields .connectionHint,.connectionVoice p,#aiSettingsStatus{color:var(--muted);line-height:1.45;font-size:12px;overflow-wrap:anywhere}
+#aiTest{grid-column:2;justify-self:start}
+#aiClearKey{font-size:12px;white-space:nowrap}
+.connectionVoice,.connectionFooter{border-top:1px solid var(--border);padding-top:14px;justify-content:space-between}
+.connectionVoice button,.connectionFooter button{flex:none}
+#aiSettingsDialog .bad{color:#ec9a8f}
+html[data-theme="云白"] #aiSettingsDialog .bad{color:#a22820}
+.connectionLeave{flex-wrap:wrap;justify-content:flex-end}
+.connectionLeave span{margin-right:auto;font-size:13px}
+@media(max-width:850px){header .connectionLauncher span{display:none}}
+#aiScopeNote{color:var(--muted);font-size:12px;line-height:1.45;margin:0}
+#aiSettingsDialog{overscroll-behavior:contain}
+#aiSettingsDialog :is(input,select,button):focus-visible,.connectionLauncher:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#aiSettingsDialog :is(button,select){touch-action:manipulation}
+
+.operationLog{border-top:1px solid var(--border);padding-top:12px;min-width:0}
+.operationLog summary{cursor:pointer;padding:3px 0;font-size:13px;font-weight:650}
+.operationLog summary:hover{color:var(--lime)}
+.operationLogTools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+#operationLogStatus{font-size:12px;color:var(--muted)}
+#refreshOperationLog{font-size:12px}
+#operationLogEntries{list-style:none;margin:8px 0 0;padding:0;max-height:min(38dvh,270px);overflow:auto;overscroll-behavior:contain;font-size:12px;scrollbar-gutter:stable}
+#operationLogEntries li{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:4px 9px;border-top:1px solid var(--border);padding:8px 5px}
+#operationLogEntries time{color:var(--muted);font-variant-numeric:tabular-nums}
+#operationLogEntries strong,#operationLogEntries small{overflow-wrap:anywhere}
+#operationLogEntries small{grid-column:2/-1;color:var(--muted)}
+.operationResult{padding:2px 6px;border-radius:5px;background:var(--bg);color:var(--muted)}
+.operationResult[data-outcome="succeeded"]{color:var(--ink);background:color-mix(in srgb,var(--lime) 18%,var(--surface))}
+.operationResult[data-outcome="failed"]{color:#eaa193}
+html[data-theme="云白"] .operationResult[data-outcome="failed"]{color:#a22820}
+#aiSettingsDialog :is(.operationLog summary,#operationLogEntries):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+.connectionFeedback{flex:1;min-width:0}.connectionFeedback progress{display:block;width:100%;height:6px;margin-top:5px;accent-color:var(--lime)}.connectionFeedback progress[hidden]{display:none}
+
+.connectionLinks,.runwayActions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.connectionLinks{grid-column:2}
+.connectionKey a,.connectionLinks a,.runwayActions a{font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.connectionKey a{white-space:nowrap}
+.connectionKey a:hover,.connectionLinks a:hover,.runwayActions a:hover{color:var(--accent-ink)}
+.connectionBadge{border-radius:5px;padding:2px 6px;color:var(--ink);background:color-mix(in srgb,var(--lime) 18%,var(--surface));font-size:12px}
+.runwayConnection{border-top:1px solid var(--border);padding-top:12px;min-width:0}
+.runwayConnection summary{cursor:pointer;padding:3px 0;font-size:13px;font-weight:650}
+.runwayConnection summary:hover{color:var(--accent-ink)}
+.runwayFields{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px 10px;margin-top:8px}
+.runwayFields label{font-size:13px;color:var(--muted)}
+.runwayFields input{width:100%;min-width:0;margin:0;padding:7px 8px;font-size:13px;box-sizing:border-box}
+.runwayFields .connectionHint,.runwayActions{grid-column:1/-1}
+.runwayFields .connectionHint{font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.runwayActions button{font-size:12px}
+#runwayTest{margin-inline-start:auto}
+#aiSettingsDialog :is(a,.runwayConnection summary):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:440px){
+ #aiSettingsForm{padding-inline:15px}
+ #aiApiFields .connectionKey,.runwayFields .connectionKey{flex-wrap:wrap}
+ #aiApiFields .connectionKey input,.runwayFields .connectionKey input{flex:1 0 100%}
+}

@@ -1,0 +1,32 @@
+/* 唯一的上下文浮层占用属性栏原来的滚动区，选择对白不会挤高时间线。 */
+#shotSettings:has(#voiceEditPanel:not([hidden])) :is(#inspector,#legend){display:none}
+#shotSettings:has(#voiceEditPanel:not([hidden])) .tabs .on{background:transparent;color:var(--muted)}
+#shotSettings #voiceEditPanel:not([hidden]){display:block;width:auto;height:auto;min-height:0;overflow:auto;padding:14px;white-space:normal;background:var(--surface);color:var(--ink)}
+#shotSettings #voiceEditPanel .voiceTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#voiceEditPanel .voiceTop h3{font-size:15px;margin:0}
+#shotSettings #voiceEditPanel button{padding:4px 8px;min-height:28px;font-size:12px}
+#voiceEditPanel .voiceSpeaker{color:var(--muted)}
+#voiceEditPanel .voiceTranscript{white-space:normal;overflow-wrap:anywhere;font-size:15px;line-height:1.55;margin:6px 0 13px}
+#voiceEditPanel .voiceActions{display:flex;gap:5px;flex-wrap:wrap}
+#voiceEditPanel .voiceBasic{display:grid;gap:6px;padding:14px 0}
+#shotSettings #voiceEditPanel label{display:grid;grid-template-columns:minmax(64px,1fr) minmax(70px,1fr);align-items:center;gap:8px;margin:3px 0;font-size:12px;height:auto}
+#shotSettings #voiceEditPanel label :is(input,select){box-sizing:border-box;width:100%;height:27px;max-width:none;font-size:12px}
+#voiceEditPanel details summary,#inspector .lensExtra summary,#inspector .motionExtra summary{font-size:12px;color:var(--muted)}
+#voiceEditPanel details[open] summary{margin-bottom:8px}
+#inspector .cameraActions{display:flex;flex-wrap:wrap;gap:4px}
+#inspector .cameraActions button{flex:1 1 auto;min-width:0;min-height:30px}
+#inspector .cameraActions button[aria-pressed=true],#inspector .lensButtons button[aria-pressed=true]{border-color:var(--lime);color:var(--ink);box-shadow:inset 0 -2px var(--lime)}
+#inspector .lensTools:has(.lensExtra){border:0;margin:6px 0;padding:0}
+#inspector .quickSection .motionExtra{margin:5px 0}
+#screen.pickingTarget canvas{cursor:crosshair}
+
+#rail .clip.voiceAnchor{outline:2px dashed var(--lime);outline-offset:-3px}
+#voiceEditPanel .voiceAnchorName{display:block;color:var(--lime);margin-block:6px}
+#inspector .turnControl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin:6px 0}
+#inspector .turnControl button{padding:4px 7px;font-size:12px}
+#inspector .rangeField{display:grid;grid-template-columns:minmax(43px,auto) minmax(28px,1fr) minmax(42px,6ch);gap:5px;align-items:center;margin:4px 0}
+#inspector .rangeField label{display:block;margin:0;font-size:11px;white-space:nowrap}
+#inspector .rangeField input[type=range]{width:100%;min-width:0;margin:0;padding:0;accent-color:var(--lime)}
+#inspector .rangeField input[type=number]{width:100%;min-width:0;margin:0;padding-inline:4px;text-align:end;font-variant-numeric:tabular-nums}
+#inspector .turnControl .rangeField{margin:0}
+#inspector .quickSection .preset:has([data-camera-kit]){grid-template-columns:repeat(2,minmax(0,1fr))}

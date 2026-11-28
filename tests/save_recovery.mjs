@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {saveRecoveryDecision} from '../程序/save-recovery.js';
+const original={a:'初稿',b:[{file:'图源',start:1}]};
+const attempted={a:'改稿',b:original.b};
+const current={...attempted,a:'等待期间新增的草稿'};
+const item={attempted,baseRevision:3};
+assert.equal(saveRecoveryDecision(item,{revision:4,data:{b:attempted.b,a:'改稿'}},attempted),'saved','成功写入后回执断开不重发');
+assert.equal(saveRecoveryDecision(item,{revision:4,data:attempted},current),'safe-retry','已写入前稿时才能安全接着保存新增内容');
+assert.equal(saveRecoveryDecision(item,{revision:3,data:original},current),'safe-retry','服务器确认未写入且没有其他人改动可重试');
+assert.equal(saveRecoveryDecision(item,{revision:4,data:{...attempted, a:'另一窗口作的改动'}},current),'conflict','不盖其他窗口内容');
+assert.equal(saveRecoveryDecision(item,{data:original},attempted),'blocked');
+console.log('通过：丢回执、版本未动、当前草稿继续编辑、另一窗口冲突、无可信回执。');

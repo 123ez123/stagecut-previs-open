@@ -1,0 +1,42 @@
+#stagePage.viewingCheckpoints > :is(.workspace,.timeline,#emptyStage) {display:none}
+#partialScreen.geometryOnly {display:none}
+#partialWebGL {padding:12px;color:#d4dbd7;text-align:center}
+#partialStage[hidden],#partialStage [hidden],#partialSwitch[hidden] {display:none}
+#partialStage {height:100%;min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.partialHead,.partialStatus,#partialTransport,.partialActions {display:flex;align-items:center;gap:10px;min-width:0}
+.partialHead {justify-content:space-between;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--border)}
+.partialHead>div:first-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#partialHeading {font-size:15px}
+#partialProgress,#partialNote,#partialTransport small {color:var(--muted);font-size:12px}
+#partialProgress,#partialTime,#partialRail small {font-variant-numeric:tabular-nums}
+.partialActions button,#partialSwitch,#partialRetry {font-size:12px;padding:4px 9px}
+.partialWell {display:grid;place-items:center;container-type:size;min-height:0;overflow:hidden;background:#101414}
+#partialScreen {width:min(100cqw,177.77778cqh);aspect-ratio:16/9}
+#partialScreen canvas {display:block;width:100%;height:100%}
+#partialMessage {color:#d4dbd7;padding:15px;text-align:center}
+#partialTransport {border-bottom:1px solid var(--border);padding:6px 12px;flex-wrap:wrap}
+#partialTitle {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;max-width:40%}
+#partialPlay {min-width:54px}
+#partialSeek {flex:1 1 60px;min-width:40px;width:auto}
+#partialTransport small {white-space:nowrap}
+.partialSequence {min-width:0;padding:6px 12px 8px}
+.partialStatus {justify-content:space-between}
+#partialRail {display:flex;gap:5px;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:5px 1px 4px}
+#partialRail>* {flex:0 0 clamp(98px,11vw,160px);min-width:0;display:grid;gap:2px;text-align:left;border:1px solid var(--border);border-radius:5px;padding:5px 8px}
+#partialRail [data-missing] {border-style:dashed;color:var(--muted);background:transparent}
+#partialRail button[aria-pressed=true] {border-color:var(--lime);box-shadow:inset 0 -2px var(--lime);color:var(--ink)}
+#partialRail small {font-size:11px;color:var(--muted)}
+#partialRail b {font-size:12px;font-weight:550;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#partialStage button:focus-visible,#partialStage input:focus-visible,#partialSwitch:focus-visible {outline:2px solid var(--lime);outline-offset:-2px}
+@media(max-width:600px) {
+ .partialHead {gap:4px;padding:5px 7px}
+ .partialActions {gap:5px}
+ #partialTransport {padding:4px 7px;gap:5px}
+ #partialTitle {width:100%;max-width:100%}
+ .partialSequence {padding:4px 7px}
+}
+
+#partialWarning {margin:0 0 3px;color:var(--warning);font-size:12px}
+
+/* 后台排演面板悬浮在取景区域，给预览的播放条和镜头卡留出点击空间。 */
+body:has(#stagePage:not([hidden]).viewingCheckpoints) .rehearsalDock {bottom:8.5rem}

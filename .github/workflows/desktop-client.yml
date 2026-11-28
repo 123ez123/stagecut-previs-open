@@ -1,0 +1,78 @@
+name: StageCut 桌面客户端
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [desktop/client]
+    paths:
+      - desktop/**
+      - 程序/**
+      - .github/workflows/desktop-client.yml
+
+concurrency:
+  group: stagecut-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: --mac --arm64
+            name: macOS-Apple-Silicon
+          - runner: macos-15-intel
+            target: --mac --x64
+            name: macOS-Intel
+          - runner: windows-2025
+            target: --win --x64
+            name: Windows-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: 0.10.10
+          enable-cache: false
+      - run: npm ci --prefix desktop
+      - run: npm run --prefix desktop prepare:runtime
+      - run: npm run --prefix desktop package -- ${{ matrix.target }}
+      - name: Windows 安装及完整回归
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem desktop/dist -Filter '*.exe' | Select-Object -First 1).FullName
+          if (-not $installer) { throw '安装程序未生成' }
+          $target = Join-Path $env:RUNNER_TEMP 'StageCut-Install'
+          $process = Start-Process -FilePath $installer -ArgumentList "/S /D=$target" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "安装失败 $($process.ExitCode)" }
+          $env:STAGECUT_TEST_APP = Join-Path $target 'StageCut Previs.exe'
+          if (-not (Test-Path $env:STAGECUT_TEST_APP)) { throw '找不到已安装的程序' }
+          npm run --prefix desktop test
+      - name: macOS 原生客户端回归
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          STAGECUT_TEST_WEBGL_OPTIONAL: ${{ matrix.name == 'macOS-Intel' && '1' || '0' }}
+        run: |
+          export STAGECUT_TEST_APP="$(find "$PWD/desktop/dist" -path '*/StageCut Previs.app/Contents/MacOS/StageCut Previs' -type f -print -quit)"
+          npm run --prefix desktop test
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: StageCut-Previs-${{ matrix.name }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

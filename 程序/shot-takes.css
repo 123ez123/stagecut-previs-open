@@ -1,0 +1,15 @@
+dialog.shotTakes {
+ width:min(920px,94vw);max-width:94vw;box-sizing:border-box;max-height:92dvh;overflow:auto;
+}
+.shotTakes header,.shotTakes .takeBar,.shotTakes .takeSource {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.shotTakes header {justify-content:space-between}
+.shotTakes h2,.shotTakes figure {margin:0}
+.shotTakes .takeBar,.shotTakes .takePair {margin-top:.75rem}
+.shotTakes .takeBar label {display:flex;align-items:center;gap:.4rem;min-width:0;max-width:100%}
+.shotTakes .takeBar select {min-width:0;max-width:min(21rem,56vw)}
+.shotTakes .takePair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.shotTakes figcaption {margin-bottom:.3rem}
+.shotTakes canvas,.shotTakes video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111}
+.shotTakes .takeSource,.shotTakes [role=status] {font-size:.88em;overflow-wrap:anywhere}
+.shotTakes [hidden] {display:none!important}
+@media(max-width:620px){.shotTakes .takePair{grid-template-columns:1fr}.shotTakes canvas,.shotTakes video{max-height:26dvh}}

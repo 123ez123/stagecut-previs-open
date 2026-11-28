@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {screenTravelOrders,oppositeTravel} from '../程序/screen-travel.js';
+const p={roles:[{id:'a',name:'甲车'},{id:'b',name:'乙车'}]};
+const shot={move:'固定',actions:[{actor:'a'},{actor:'b'}],directorCard:{blocking:'甲车从画左向画右驶过。乙车停在画右。',carry:'乙车望向画左。'}};
+const [order]=screenTravelOrders(p,shot);assert.deepEqual(order,{id:'a',name:'甲车',sign:1});assert.equal(screenTravelOrders(p,shot).length,1);
+const sample=(frame,x,r,mid,side)=>({frame,rows:[[x,r],[x,r],[x,r]],center:mid,side,depth:4});
+const frames=[sample(0,.8,1,.9,3),sample(5,.6,1,.8,2),sample(10,.4,1,.7,1)];
+assert.ok(oppositeTravel(order,frames));assert.equal(oppositeTravel({...order,sign:-1},frames),null);
+assert.equal(oppositeTravel(order,[sample(0,.4,.6,.6,2),sample(5,.3,.7,.55,1.9),sample(10,.2,.8,.5,1.8)]),null);
+assert.equal(oppositeTravel(order,frames.map(s=>({...s,side:1}))),null);
+assert.equal(oppositeTravel(order,frames.map(s=>({...s,rows:[[0,1],[0,1],[0,1]]}))),null);
+console.log('通过：命名车辆走向、正确走向、迎面变大、无横移及画边截断。');

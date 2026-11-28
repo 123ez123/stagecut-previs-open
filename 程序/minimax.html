@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniMax 配音试音 · 分镜工作台</title><link rel="stylesheet" href="/interface-motion.css"><style>
+:root{--lime:var(--accent);--border:var(--line);--surface:var(--panel);color-scheme:dark;--bg:#151719;--panel:#202426;--field:#191c1e;--line:#464d50;--ink:#f1ede6;--muted:#b5b7b5;--accent:#a8f74f;--button-ink:#12210b;--error:#ffb19b}
+:root[data-theme="云白"]{color-scheme:light;--bg:#edf0f2;--panel:#fff;--field:#f6f7f8;--line:#bbc5ca;--ink:#222a30;--muted:#485862;--accent:#a8ef64;--error:#983b28}
+:root[data-theme="深海"]{--bg:#101c29;--panel:#1a2c3d;--field:#142431;--line:#486374;--ink:#ebf4ff;--muted:#aec4d7;--accent:#76c9c2;--error:#ffb19b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "PingFang SC",system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:clamp(20px,5vh,52px) 22px 40px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-size:clamp(22px,3vw,29px);margin:0;line-height:1.3}
+header small,.hint,output,#status{color:var(--muted);font-size:13px}
+section,details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+label{display:block;color:var(--muted);font-size:13px;margin:9px 0 4px}
+select,input,textarea{width:100%;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+textarea{resize:vertical;min-height:72px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+button,.download{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:7px;padding:7px 13px;cursor:pointer;font:inherit;text-decoration:none}
+button:disabled{opacity:.55;cursor:wait}
+button:not(:disabled):hover,.download:hover{border-color:var(--accent)}
+.primary{color:var(--button-ink);background:var(--accent);border-color:var(--accent);font-weight:650}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+audio{width:100%;margin:12px 0}
+p{margin:8px 0}
+#status:empty,#status.error:empty{margin:0}
+#status.error{color:var(--error)}
+#voiceProgress{display:block;width:100%;height:6px;accent-color:var(--accent);margin:4px 0 10px}#voiceProgress[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#voiceProgress:indeterminate{appearance:none;border:0;border-radius:4px;background:var(--line)}#voiceProgress:indeterminate::-webkit-progress-bar{background:var(--line)}}
+[aria-invalid=true]{border-color:var(--error)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:0}main{padding:18px 12px 28px}section,details{padding:12px 14px}header{align-items:center;flex-wrap:wrap}}
+</style><script>
+// 独立试音窗口与工作台共享主题，窗口打开期间切换主题也同步。
+function applyVoiceTheme(value){document.documentElement.dataset.theme=['炭黑','云白','深海'].includes(value)?value:'炭黑';}
+try{applyVoiceTheme(localStorage.getItem('stagecut-theme'));}catch{applyVoiceTheme('炭黑');}
+window.addEventListener('storage',e=>{if(e.key==='stagecut-theme')applyVoiceTheme(e.newValue);});
+</script><main class="voicePreview"><header><h1>配音试音</h1><small>MiniMax · speech-2.8-hd</small></header>
+<details id="settings" open><summary>连接 MiniMax</summary><div class="grid"><div><label for="site">账户站点</label><select id="site" name="site"><option value="cn">中国大陆</option><option value="intl">国际站</option></select></div><div><label for="key">API Key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 MiniMax API Key"></div></div><p class="hint">保存后，工作台会用此账户合成对白。生成试音按 MiniMax 账户用量计费。</p><button type="button" id="saveSettings">保存配音设置</button></details>
+<section><label for="scene">试音片段</label><select id="scene" name="scene"></select>
+<div class="grid"><div><label for="speaker">角色</label><input id="speaker" name="speaker" autocomplete="off" maxlength="80"></div><div><label for="note">角色设定</label><input id="note" name="note" autocomplete="off" maxlength="500" placeholder="可选，例如：8岁女孩"></div></div>
+<label for="words">台词</label><textarea id="words" name="words" autocomplete="off" maxlength="2000"></textarea>
+<label for="emotion">情绪</label><select id="emotion" name="emotion"></select>
+<div class="actions"><button id="cast">查看自动选角</button><button class="primary" id="go">生成这一句</button></div>
+<p><output id="casting" aria-live="polite"></output></p><div id="voiceFeedback"><p id="status" role="status"></p><progress id="voiceProgress" aria-labelledby="status" hidden></progress></div><button type="button" id="retryInit" hidden>重新载入</button>
+<div id="result" hidden><audio controls id="audio"></audio><div class="actions"><a class="download" id="save">下载这句 MP3</a><small id="duration"></small></div></div>
+</section></main><script>
+const el=id=>document.getElementById(id);
+let token='',envKey=false,savedRegion='cn',activeUrl='',busy=false;
+const options=[
+ ['码头 · 阿远问路','阿远','','这条路能走到码头吗？','calm'],
+ ['灯塔 · 阿舟发现误会','阿舟','','等等，船还没到呢！','angry'],
+ ['灯塔 · 阿舟低声回忆','阿舟','','以前那盏灯，每天都亮。','sad'],
+ ['码头 · 阿远回答','阿远','','等雾散了，我们再一起回去。','auto'],
+ ['儿童音色示例','小满','8岁女孩','你也听见了吗？','surprised'],
+ ['老年音色示例','林爷爷','72岁男性','慢一点，我等着你。','calm'],
+ ['自定义台词','','','','auto']
+];
+function message(txt,err=false,nearKey=false,running=false){
+ const status=el('status');
+ // 状态跟随当前操作区，手机上填密钥时能就地看见错误或保存结果。
+ const anchor=nearKey?el('key'):el('casting').parentElement;
+ const group=el('voiceFeedback');if(anchor.nextElementSibling!==group)anchor.after(group);
+ el('voiceProgress').hidden=!running;
+ if(nearKey)el('key').setAttribute('aria-describedby','status');else el('key').removeAttribute('aria-describedby');
+ if(status.textContent!==txt)status.textContent=txt;status.classList.toggle('error',err);
+}
+async function api(path,data){
+ const opts={signal:AbortSignal.timeout(path==='mm-voice'?150000:10000)};
+ if(data!==undefined)Object.assign(opts,{method:'POST',headers:{'Content-Type':'application/json','X-Studio-Token':token},body:JSON.stringify(data)});
+ let res;
+ try{res=await fetch('/api/'+path,opts);}
+ catch(e){
+  const reason=e.name==='TimeoutError'?'等待工作台回复超时。':'无法连接工作台。';
+  throw Error(reason+(path==='mm-voice'?'此次配音的结果尚未确认。':''));
+ }
+ const u=await res.json();if(!res.ok||u.error)throw Error(u.error||'本机服务暂不可用');return u;
+}
+function clearAudio(){el('result').hidden=true;el('audio').pause();el('audio').removeAttribute('src');el('save').removeAttribute('href');if(activeUrl)URL.revokeObjectURL(activeUrl);activeUrl='';}
+function setBusy(active){busy=active;for(const id of ['go','cast','scene','speaker','note','words','emotion','site','key','saveSettings'])el(id).disabled=active;}
+function invalid(id,msg){
+ const field=el(id);field.setAttribute('aria-invalid','true');field.focus();message(msg,true,id==='key');
+}
+function fill(){for(const id of ['speaker','words','key'])el(id).removeAttribute('aria-invalid');const row=options[+el('scene').value];el('speaker').value=row[1];el('note').value=row[2];el('words').value=row[3];el('emotion').value=row[4];el('casting').textContent='';clearAudio();message('');}
+async function perform(make){
+ if(busy)return;const speaker=el('speaker').value.trim(),text=el('words').value.trim(),key=el('key').value.trim();
+ if(!speaker)return invalid('speaker','请填写角色名。');
+ if(make&&!text)return invalid('words','请填写这一句的台词。');
+ if(make&&!key&&(!envKey||el('site').value!==savedRegion)){el('settings').open=true;return invalid('key','请先填入 MiniMax API Key。');}
+ setBusy(true);
+ try{
+  const row=options[+el('scene').value];const projectTitle=row[5]?.title??(+el('scene').value<4?'灯塔试音':'');const original=row[5]?.script||'';
+  const label=make?'1/2 · 选择参考音色':'选择参考音色';
+  message(label+' · 正在提交角色设定',false,false,true);const {job}=await api('mm-cast',{speaker,note:el('note').value,script:original,title:projectTitle});
+  let c,attempts=0;
+  while(true){
+   let task;
+   try{task=await api('task/'+job);attempts=0;}
+   catch(e){
+    if(++attempts>3)throw Error('无法查询选角进度。请检查工作台连接后再试。');
+    // 断线只重查原任务号；不能重复提交选角或触发第二次收费合成。
+    message(label+' · 正在重新连接（'+attempts+'/3）',false,false,true);
+    await new Promise(r=>setTimeout(r,800*attempts));continue;
+   }
+   if(task.state==='error')throw Error(task.message);
+   if(task.state==='done'){c=task.value;break;}
+   message(label+' · '+(task.progress?.detail||task.message||'等待工作台返回角色音色'),false,false,true);
+   await new Promise(r=>setTimeout(r,600));
+  }
+  el('casting').textContent=c.age+' · '+c.gender+'声 · '+c.voice;
+  if(!make){message('已选好系统音色。');return;}
+  message('2/2 · 等待 MiniMax 返回配音并校验音频',false,false,true);const result=await api('mm-voice',{key,region:el('site').value,voice:c.voice,text,emotion:el('emotion').value});
+  clearAudio();const bytes=Uint8Array.from(atob(result.clip),x=>x.charCodeAt(0));activeUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+  el('audio').src=el('save').href=activeUrl;el('save').download=speaker+'-MiniMax.mp3';el('duration').textContent=(result.samples/48000).toFixed(2)+' 秒';el('result').hidden=false;message('配音已生成。');
+ }catch(e){message(e.message,true);}finally{setBusy(false);}
+}
+async function init(){
+ const [info,m]=await Promise.all([api('info'),api('mm-info')]);token=info.token;updateSettings(m);
+ Object.entries(m.emotions).forEach(([v,label])=>el('emotion').add(new Option(label,v)));
+ // 从已保存的镜头读取台词和角色描述，不带入任何旧配音或密钥。
+ const id=new URLSearchParams(location.search).get('shot');if(id){const draft=await api('draft');const shot=draft?.shots?.find(s=>s.id===id);if(shot){for(const line of shot.dialogue){const role=draft.roles.find(r=>r.name===line.speaker);options.push([shot.id+' · '+line.speaker,line.speaker,role?.rule||'',line.text,'auto',{title:draft.title,script:draft.script}]);}}}
+ options.forEach((r,i)=>el('scene').add(new Option(r[0],i)));el('scene').value=id&&options.length>7?'7':'0';fill();
+ if(window.opener&&document.referrer){
+  const origin=new URL(document.referrer).origin;
+  if(['127.0.0.1','localhost'].includes(new URL(origin).hostname)){
+   const getShot=e=>{if(e.origin!==origin||e.source!==window.opener||e.data?.kind!=='mm-shot')return;
+    window.removeEventListener('message',getShot);const c=e.data.context,start=options.length;
+    for(const l of c.lines){options.push([c.id+' · '+l.speaker,l.speaker,l.note,l.text,'auto',{title:c.title,script:c.script}]);el('scene').add(new Option(c.id+' · '+l.speaker,options.length-1));}
+    if(options.length>start){el('scene').value=String(start);fill();}
+   };
+   window.addEventListener('message',getShot);window.opener.postMessage('mm-ready',origin);
+  }
+ }
+}
+function updateSettings(m){
+ savedRegion=m.region;envKey=m.configured;el('site').value=m.region;
+ el('key').value='';el('key').placeholder=envKey?'密钥已配置 · 留空沿用':'粘贴 MiniMax API Key';
+}
+el('saveSettings').onclick=async()=>{
+ if(busy)return;setBusy(true);message('正在保存配音设置…',false,true,true);
+ try{const saved=await api('mm-settings',{region:el('site').value,key:el('key').value.trim()});updateSettings(saved);message(saved.configured?'配音设置已保存。':'站点已保存，生成对白前请填入 API Key。',false,true);}
+ catch(e){message(e.message,true,true);}finally{setBusy(false);}
+};
+el('site').onchange=()=>{el('key').placeholder=envKey&&el('site').value===savedRegion?'密钥已配置 · 留空沿用':'粘贴此站点的 MiniMax API Key';};
+el('scene').onchange=fill;el('go').onclick=()=>perform(true);el('cast').onclick=()=>perform(false);
+el('key').addEventListener('input',()=>{el('key').removeAttribute('aria-invalid');message('',false,true);});
+for(const k of ['speaker','note','words','emotion'])el(k).addEventListener('input',()=>{el(k).removeAttribute('aria-invalid');clearAudio();message('');if(k==='speaker'||k==='note')el('casting').textContent='';});
+// 等初始账户设置到齐再允许输入，防止慢响应覆盖用户刚填写的站点或新密钥。
+setBusy(true);message('正在读取配音设置…',false,false,true);el('retryInit').onclick=()=>location.reload();
+init().then(()=>setBusy(false)).catch(e=>{message('加载失败：'+e.message,true);el('retryInit').hidden=false;});
+</script></html>

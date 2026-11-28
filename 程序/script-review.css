@@ -1,0 +1,140 @@
+#scriptPage .scriptHint,#reviewPage .scriptHint,#reviewSummary{margin:.65rem 0;color:var(--muted);line-height:1.55}
+#scriptPage .scriptEmpty{margin:8px 0;padding:18px 0;border-top:1px solid var(--border);color:var(--muted);line-height:1.6}
+#scriptPage .scriptgrid>article,#reviewPage .reviewcard{min-width:0;overflow-wrap:anywhere}
+#scriptPage #manual{border-color:transparent;background:transparent;color:var(--muted)}
+#reviewPage .findingPoints{margin:10px 0;padding-inline-start:20px}
+#reviewPage .findingPoints li{margin:.4em 0}
+#reviewPage .findingPoints li::marker{color:var(--warning)}
+#reviewPage .reviewNote input{width:100%;margin:.4rem 0}
+#reviewPage .reviewNote>summary,#reviewPage .moreFindings>summary{cursor:pointer;color:var(--muted)}
+#reviewPage .reviewcard:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+#scriptPage .row,#reviewPage .row{flex-wrap:wrap}
+@media(max-width:720px){#scriptPage .scriptgrid{display:grid;grid-template-columns:minmax(0,1fr)}#reviewPage .strip{flex-wrap:wrap;align-items:flex-start}#reviewPage .row button,#scriptPage .row button{min-height:36px}#scriptPage input,#scriptPage textarea,#reviewPage input{max-width:100%}}
+
+#dlgBody .rulesLeave:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid var(--border);margin-top:14px;padding-top:12px}
+#dlgBody .rulesLeave span{margin-inline-end:auto;color:var(--muted);font-size:13px}
+
+/* 分镜说明与状态沿用页面主题文字色，浅色背景下也能直接读清。 */
+#scriptPage .breakcard :is(p,small),#reviewPage .reviewcard p:not(.ok,.warn){color:var(--muted)}
+html[data-theme="云白"] #reviewPage .reviewcard .warn{color:#884311}
+html[data-theme="云白"] #reviewPage .reviewcard .ok{color:#2b6643}
+
+#breakdown .handoffToggle{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin:0 0 4px;cursor:pointer;font-size:12px;color:var(--muted)}
+#breakdown .handoffToggle input{width:auto;min-width:0;margin:0;accent-color:var(--lime)}
+#breakdown .shotHandoff{display:none}
+#breakdown.withHandoffs .shotHandoff:not(:empty){display:grid;gap:2px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+
+#outlineStatus .outlineProgress{display:grid;gap:12px;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.outlineProgress ol[aria-label]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:0 0 4px;gap:6px}
+.outlineProgress ol[aria-label]>li{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;color:var(--muted);border-top:2px solid var(--border);padding-top:7px}
+.outlineProgress ol[aria-label]>li.current{border-color:var(--lime);color:var(--ink);font-weight:700}.outlineProgress ol[aria-label]>li.complete{border-color:var(--lime);color:var(--muted)}
+#outlineStatus{border:1px solid var(--border);border-radius:8px;padding:12px;margin:4px 0 12px;scroll-margin:12px}
+#outlineStatus[hidden],#outlineStatus [hidden]{display:none}
+.outlineTop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.outlineTop button{flex:none;font-size:12px;background:transparent;color:var(--muted);border-color:transparent}
+#outlineDetail{display:grid;gap:9px}
+#outlineFailure{margin-top:8px}
+#outlineFailure p{margin:4px 0 8px}
+#outlineStatus:not([hidden])+#planSheet .scriptEmpty{display:none}
+
+.outlineProgress ol[aria-label]>li span{font-variant-numeric:tabular-nums}
+.outlineProgress strong{display:block;font-size:16px}
+#outlineStatus .outlineProgress p{margin:4px 0 0}
+.outlineProgress [data-field="detail"],.outlineProgress [data-field="counts"],.outlineProgress [data-field="contact"],.outlineClock{font-size:13px;color:var(--muted)}
+.outlineClock{display:flex;flex-wrap:wrap;gap:4px 18px;font-variant-numeric:tabular-nums;border-top:1px solid var(--border);padding-top:10px}
+.outlineProgress button{justify-self:start}
+@media(max-width:480px){.outlineProgress ol[aria-label]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.outlineDraft{border:1px solid var(--border);border-radius:7px;padding:8px 10px}
+.outlineDraft summary{cursor:pointer;font-size:13px;font-weight:600}
+.outlineDraft[open] summary span{display:none}.outlineDraft summary span{display:block;font-weight:400;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.outlineDraft ol{display:grid;gap:8px;list-style:none;padding:3px;margin:10px 0 0;max-height:min(30vh,230px);overflow-y:auto;overscroll-behavior:contain}
+.outlineDraft li{display:grid;gap:2px;font-size:13px}
+.outlineDraft li b{color:var(--muted);font-size:12px}
+
+.taskMeter{display:grid;gap:9px;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.taskMeter [hidden]{display:none}
+.taskHeading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;justify-content:space-between}
+.taskHeading strong{font-size:16px;font-weight:650;color:var(--ink)}
+.taskHeading span{color:var(--ink);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+#dlgBody .taskMeter p{margin:0;color:var(--muted);font-size:13px}
+#dlgBody #taskClock{font-size:12px;font-variant-numeric:tabular-nums}
+#dlgBody #taskConnection{color:var(--ink)}
+.taskMeter button{justify-self:start}
+.taskMeter button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.taskMeter progress,.outlineProgress progress{display:block;width:100%;height:8px;accent-color:var(--lime);margin:1px 0;min-width:0}
+@media(prefers-reduced-motion:reduce){.taskMeter progress:indeterminate,.outlineProgress progress:indeterminate{appearance:none;background:var(--border);border-radius:4px}.taskMeter progress:indeterminate::-webkit-progress-bar,.outlineProgress progress:indeterminate::-webkit-progress-bar{background:var(--border);border-radius:4px}}
+
+
+/* 去掉浏览器进度条内部的额外留白，使真实填充高度与轨道高度相同。 */
+.taskMeter progress[value],.outlineProgress progress[value]{appearance:none;border:none;border-radius:8px;overflow:hidden;background:var(--border)}
+.taskMeter progress[value]::-webkit-progress-bar,.outlineProgress progress[value]::-webkit-progress-bar{background:var(--border);border-radius:8px}
+.taskMeter progress[value]::-webkit-progress-value,.outlineProgress progress[value]::-webkit-progress-value{background:var(--lime);border-radius:8px}
+.taskMeter progress[value]::-moz-progress-bar,.outlineProgress progress[value]::-moz-progress-bar{background:var(--lime);border-radius:8px}
+#dlgBody #taskGroups{color:var(--ink);font-variant-numeric:tabular-nums;font-size:12px}
+#dlgBody #taskDetail{white-space:pre-line}
+
+#dlgBody .taskBackground{display:inline-flex;align-items:center;min-height:34px;margin-top:9px;padding-inline:3px;color:var(--muted);text-underline-offset:3px;font-size:13px}
+#dlgBody .taskBackground:hover,#dlgBody .taskBackground:focus-visible{color:var(--ink)}
+#dlgBody .taskBackground:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:3px}
+
+#taskTimingHost:empty{display:none}
+.taskTiming{border-top:1px solid var(--border);padding-top:5px;font-size:13px;color:var(--muted)}
+.taskTiming summary{cursor:pointer;width:fit-content;padding:3px 0;color:inherit}
+.taskTiming summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.taskTiming dl{margin:5px 0}
+.taskTiming dl>div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.taskTiming dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#dlgBody .taskTiming p,.taskTiming p{margin:4px 0 0;color:var(--muted);font-size:12px}
+
+.rehearsalDock{position:fixed;z-index:15;inset:auto 1rem 1rem auto;width:min(30rem,calc(100vw - 2rem));max-height:min(32rem,54dvh);overflow:auto;color:var(--ink,#eee);background:var(--surface,#191d1b);padding:.85rem 1rem;border:1px solid var(--border,#4e5950);border-radius:.75rem;box-shadow:0 .8rem 2rem #0006}
+.rehearsalDock .strip{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.rehearsalDock h2{font-size:1rem;margin:0}
+.rehearsalDock .taskMeter{margin:.4rem 0 .6rem}
+.rehearsalDock .taskMeter .taskFolded,.rehearsalDock.isCollapsed .taskBackground{display:none}
+.rehearsalDock .taskBackground{display:block;margin-top:.35rem}
+.rehearsalDock #rehearsalDockBody>button{margin:.25rem .4rem 0 0}
+#screen #webglNotice{position:absolute;z-index:3;left:12%;right:12%;top:24%;padding:1rem;color:var(--ink,#eee);background:var(--surface,#191d1b);border-radius:.5rem;pointer-events:none}
+#screen #webglNotice[hidden], #screen:has(#mapCanvas:not([hidden])) #webglNotice{display:none}
+
+.rehearsalDock.isCollapsed .taskReferenceTiming{display:none}
+
+#scriptPage .scriptWorkflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;list-style:none;padding:0;margin:0 0 1rem;background:var(--border);border:1px solid var(--border);border-radius:.7rem;overflow:hidden}
+#scriptPage .scriptWorkflow li{display:flex;align-items:center;gap:.7rem;min-width:0;padding:.65rem .8rem;background:var(--surface);color:var(--muted)}
+#scriptPage .scriptWorkflow li>span{font:600 .8rem ui-monospace,monospace;line-height:1.5}
+#scriptPage .scriptWorkflow li div{min-width:0}
+#scriptPage .scriptWorkflow li small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+#scriptPage .scriptWorkflow li[aria-current="step"]{box-shadow:inset 0 -2px var(--lime);color:var(--ink)}
+#scriptPage .scriptWorkflow li.complete>span{color:var(--ink)}
+#scriptPage .scriptActions{margin-top:1rem;padding-top:.6rem;border-top:1px solid var(--border)}
+#scriptPage .scriptActions .row{gap:.55rem;margin:.5rem 0}
+#scriptPage .scriptAdvanced{margin-top:.85rem;font-size:13px;color:var(--muted)}
+#scriptPage .scriptAdvanced summary{width:fit-content;padding:.25rem 0;cursor:pointer}
+@media(max-width:540px){
+ #scriptPage .scriptWorkflow li{padding:.53rem .52rem;gap:.4rem}
+ #scriptPage .scriptWorkflow li small{display:none}
+ #scriptPage .scriptActions .row>button{min-height:40px}
+}
+
+.saveRecovery{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;padding:.55rem .8rem;margin-bottom:.6rem;border-radius:.55rem;border:1px solid var(--border);border-inline-start:3px solid var(--warning);background:var(--surface);color:var(--ink)}
+.saveRecovery .row{gap:.48rem;flex-wrap:wrap}
+.saveRecovery button{min-height:32px}
+
+.deliveryChecklist{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.deliveryChecklist li{border-top:1px solid var(--border);padding:.5rem 0;display:grid;grid-template-columns:1fr auto;gap:.2rem .7rem;align-items:baseline}
+.deliveryChecklist li div{display:flex;align-items:baseline;gap:.65rem}
+.deliveryChecklist li p{grid-column:1;color:var(--muted)}
+.deliveryChecklist li button{grid-column:2;grid-row:1/3;min-height:36px}
+.deliveryChecklist .checkState-ok{color:var(--lime)}
+.deliveryChecklist .checkState-blocked{color:var(--warning)}
+.scriptComposeOnly :is(.scriptWorkflow,.teamReadiness,#directorSheetPane,#scriptNext,#split){display:none!important}
+.scriptComposeOnly .scriptgrid{grid-template-columns:minmax(0,720px);justify-content:center}
+.episodeDirection{margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.episodeDirection h3{margin:0 0 5px;font-size:14px;text-wrap:balance}
+.episodeDirection p{margin:4px 0;text-wrap:pretty}
+.episodeDirection summary{cursor:pointer}
+.episodeDirection ol,.episodeDirection ul{padding-inline-start:20px;margin-block:6px}
+.episodeDirection li{padding-block:3px}
+.episodeDirection small{margin:2px 0}
+.episodeDirection button{font-size:12px;padding:1px 5px;min-height:24px;max-inline-size:100%;white-space:normal;touch-action:manipulation}
+.episodeBeats span{margin-inline-start:6px;color:var(--lime);font-size:11px}

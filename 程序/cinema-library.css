@@ -1,0 +1,37 @@
+.scriptHeadingTools{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+#scriptHeading{flex-shrink:0}
+#dialog:has(.cinemaLibrary){width:min(780px,96vw);max-height:92dvh;overscroll-behavior:contain}
+#dialog:has(.cinemaLibrary) .strip{position:static}
+.cinemaLibrary{min-width:0}
+.cinemaSearch label{display:grid;gap:5px}
+.cinemaSearch input{width:100%;font-size:16px}
+.cinemaSearch p,.cinemaReaderBar span{margin:8px 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.cinemaResults,.cinemaArticle{overflow:auto;overscroll-behavior:contain}
+.cinemaResults{max-height:54dvh;display:grid;gap:4px;padding:3px}
+.cinemaResults button{text-align:left;min-width:0;min-height:40px;background:var(--surface);overflow-wrap:anywhere}
+.cinemaResults button:hover{border-color:var(--accent-border)}
+.cinemaResults small{display:block;margin-top:3px;color:var(--muted);font-weight:400}
+.cinemaReaderBar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.cinemaReaderBar button:first-child{margin-right:auto}
+.cinemaReaderBar button{min-height:36px}
+.cinemaArticle{height:62dvh;border-block-start:1px solid var(--border);padding:10px 12px 12px 2px;overflow-wrap:anywhere;line-height:1.8}
+.cinemaArticle h3,.cinemaArticle h4,.cinemaArticle h5{line-height:1.5;text-wrap:pretty}
+.cinemaArticle h3{font-size:20px;margin:4px 0 16px}
+.cinemaArticle h4{margin:22px 0 6px;font-size:16px}
+.cinemaArticle h5{margin:14px 0 5px;font-size:15px}
+.cinemaArticle p{margin:7px 0}
+.cinemaArticle pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);padding:8px}
+.cinemaTable{max-width:100%;overflow:auto}
+.cinemaTable table{border-collapse:collapse;font-size:13px;line-height:1.6}
+.cinemaTable :is(td,th){text-align:left;vertical-align:top;border:1px solid var(--border);padding:6px 8px;min-width:6em}
+.cinemaTable th{background:var(--surface)}
+.cinemaLibrary mark{color:var(--accent-ink);background:var(--accent-wash)}
+.cinemaLibrary mark[data-current]{outline:1px solid var(--accent-border)}
+.cinemaLibrary :focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+@media(max-width:520px){
+ #dialog:has(.cinemaLibrary){padding-inline:5px}
+ #dialog:has(.cinemaLibrary) #dlgBody{padding-inline:5px}
+ .cinemaReaderBar{gap:4px}
+ .cinemaReaderBar button{padding-inline:7px}
+ .cinemaArticle{padding-right:4px}
+}

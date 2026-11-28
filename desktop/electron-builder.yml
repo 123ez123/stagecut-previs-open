@@ -1,0 +1,30 @@
+appId: com.stagecut.previs
+productName: StageCut Previs
+directories:
+  output: dist
+files:
+  - main.cjs
+  - package.json
+extraResources:
+  - from: .payload
+    to: .
+mac:
+  icon: icon.png
+  category: public.app-category.video
+  identity: "-"
+  hardenedRuntime: false
+  target:
+    - dmg
+  extendInfo:
+    NSMicrophoneUsageDescription: 用于单镜头制作中的语音输入。
+win:
+  icon: icon.png
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  runAfterFinish: false
+artifactName: StageCut-Previs-${version}-${os}-${arch}.${ext}

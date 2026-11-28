@@ -1,0 +1,1 @@
+{"name":"stagecut-local","version":"1.0.0","private":true,"scripts":{"build":"esbuild client.js --bundle --loader:.css=text --minify --legal-comments=inline --outfile=app.js"},"dependencies":{"split.js":"1.6.5","three":"0.180.0"},"devDependencies":{"esbuild":"0.25.12"}}

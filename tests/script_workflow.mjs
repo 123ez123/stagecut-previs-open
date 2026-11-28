@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {scriptWorkflow,handleFlowShortcut} from '../程序/script-workflow.js';
+const base={hasScript:true,hasPlan:true};
+assert.deepEqual(scriptWorkflow({}).complete,[]);
+assert.equal(scriptWorkflow({}).step,'script');
+assert.equal(scriptWorkflow({hasScript:true}).primary,'outline');
+assert.equal(scriptWorkflow({...base,monitoring:true}).primary,'outline','same task progress remains accessible');
+assert.equal(scriptWorkflow({...base,lookupBusy:true}).primary,null);
+assert.equal(scriptWorkflow({...base,rehearsing:true}).primary,null);
+assert.equal(scriptWorkflow(base).primary,'rehearse');
+assert.equal(scriptWorkflow({...base,hasFreshShots:true}).primary,'preview');
+assert.deepEqual(scriptWorkflow({hasScript:true,hasFreshShots:true}).complete,['script','shots'],'legacy manual work does not pretend it has a director sheet');
+let clicks=0,blocked=0;
+const button={click(){clicks++;}},key={key:'Enter',ctrlKey:true,preventDefault(){blocked++;}};
+handleFlowShortcut(key,button);
+for(const extra of [{key:'x'},{key:'Enter',ctrlKey:false},{isComposing:true},{repeat:true}])
+ handleFlowShortcut({...key,...extra},button);
+handleFlowShortcut(key,{...button,disabled:true});
+handleFlowShortcut(key,{...button,hidden:true});
+assert.deepEqual([clicks,blocked],[1,1]);
+console.log('工作步骤按真实产物切换；生成期间不重复发起；IME、普通回车、禁用控件不抢键。');

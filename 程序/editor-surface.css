@@ -1,0 +1,160 @@
+/* 缩小的是景别标志，整行仍保持可点。展开时以原句对照导演意图。 */
+#planSheet .directionCard{margin:0;background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0}
+#planSheet .directionCard summary{gap:10px;padding:9px 6px;cursor:pointer}
+#planSheet .directionCard summary .frameArt{width:26px}
+#planSheet .directionCard summary small{font-size:11px;color:var(--muted)}
+#planSheet .directionCard summary b{font-size:13px;line-height:1.5}
+#planSheet .directionCard[open]{background:var(--surface)}
+#planSheet .directionCard summary:hover,.performedList>summary:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#planSheet .sheetBody{padding-left:18px}
+#planSheet .sheetBody blockquote{padding:8px 12px;border-left:2px solid var(--lime);background:color-mix(in srgb,var(--lime) 5%,transparent)}
+.performedList>summary{padding:9px 0;cursor:pointer;font-weight:600}
+.keyToolHint{position:fixed;z-index:1000;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:5px;padding:5px 9px;font-size:12px;box-shadow:0 3px 12px #0003}
+#reviewFilter{display:flex;gap:4px;border-bottom:1px solid var(--border);padding:6px 0 12px}
+#reviewFilter[hidden],.keyToolHint[hidden]{display:none}
+#reviewFilter button{font-size:12px;color:var(--muted);background:transparent;border-color:transparent}
+#reviewFilter button[aria-pressed=true]{color:var(--ink);background:var(--surface);border-color:var(--border)}
+#reviewList .reviewcard{padding:12px;border-radius:8px}
+#reviewList .reviewcard:focus{outline:2px solid var(--lime);outline-offset:2px}
+#reviewList .reviewEmpty{padding:20px 0;color:var(--muted)}
+#reviewPage .strip{flex-wrap:wrap}#reviewPage .strip .row{flex-wrap:wrap}
+#legend[hidden]{display:none!important}
+#legend details{width:100%}#legend summary{cursor:pointer;color:var(--muted);font-size:12px}
+.cameraCompareBar{display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap;margin:6px 0}
+.cameraCompareBar>button,.cameraResetMenu>summary{font:inherit;font-size:12px;background:transparent;color:var(--muted);border:0;cursor:pointer;padding:4px 7px}
+.cameraCompareBar>button[aria-pressed=true]{color:var(--lime)}
+#inspector .cameraResetMenu{margin:0;padding:0;border:0}.cameraResetMenu[open] button{display:block;font-size:12px;margin:4px 0}
+@supports (appearance:base-select){
+ #takeSubject,#takeSubject::picker(select){appearance:base-select}
+ /* 名称占剩余宽度，原生下拉箭头始终在同一行的右侧。 */
+ #takeSubject{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;white-space:nowrap}
+ #takeSubject::picker(select){background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:6px}
+ #takeSubject option{padding:5px 9px}
+ #takeSubject option[data-role-color]::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--role-dot);margin-right:5px}
+}
+/* 时间线左侧留给固定轨名，键盘定位波形时保证片段可见。 */
+#cutScroller{scroll-padding-inline-start:68px}
+
+/* 常用机位操作在面板上半区，次要动作随选中对象出现。 */
+#shotSettings #tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:4px}
+#shotSettings #tabs button{padding:5px 0;min-width:0;min-height:28px;line-height:1.2;font-size:12px;white-space:nowrap}
+#shotSettings #tabs button.on{font-weight:650}
+#inspector .roleColorFields{justify-self:end;display:grid;grid-template-columns:28px minmax(0,6.8em);gap:6px;max-width:100%}
+#inspector .roleColorFields input{width:100%;min-width:0;height:30px;margin:0}
+#inspector .speedReading{display:inline-flex;justify-self:end;align-items:baseline;gap:.5em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#liveVehicleKph{color:var(--ink);font-size:16px;font-weight:600}
+#inspector .speedUnit,#inspector .speedRamp output{color:var(--muted);font-size:12px}
+#inspector .speedRamp{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5ch;align-items:center;gap:8px;min-height:30px}
+#inspector .speedRamp label{margin:0}
+#inspector .speedRamp input{width:100%;min-width:0;margin:0}
+#inspector .speedRamp output{text-align:end;font-variant-numeric:tabular-nums}
+#inspector .row{flex-wrap:wrap}
+#inspector .cameraActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0}
+#inspector .quickhead{margin-bottom:3px;font-variant-numeric:tabular-nums}
+#inspector .quickhead+h3{display:inline;vertical-align:middle}
+#inspector .quickPlayback{display:inline-block;margin:0 0 6px 8px;vertical-align:middle}
+#inspector .quickPlayback button{background:transparent;border:0;color:var(--muted);font-size:11px;padding:4px 6px}
+#inspector .quickPlayback button::before{content:'▶';font-size:9px;margin-right:3px}
+#inspector label:has(>#takeSubject){margin-block:5px 3px}
+#inspector .cameraActions button{width:100%;padding:4px 2px;font-size:12px}
+#inspector :is(.cameraCompareBar,.turnControl){margin-block:3px}
+#time,#timelineInfo,#shotCode{font-variant-numeric:tabular-nums}
+#stagePage :is(button,summary,input,select,textarea,[tabindex="0"]):focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.transport #loopShot{min-width:28px;font-size:16px;line-height:1}
+.transport #loopShot[aria-pressed=true]{background:var(--accent-wash);color:var(--accent-ink);border-color:var(--accent-border)}
+#screen.actorEditing canvas:not(#mapCanvas){cursor:grab}
+#screen.actorEditing canvas:not(#mapCanvas):active{cursor:grabbing}
+.mixToolbar:has(#foldVoices[aria-expanded=false]) :is(#newMixTrack,#audioSnap,.laneHeight){display:none}
+.singleShotHome :is(#nav [data-page],.historyTools,#projectMenu,#export),
+.singleShotEditor :is(#nav [data-page="script"],#nav [data-page="review"],.railTools,.between,#open,#examples){display:none!important}
+.cleanPreview .monitor>.strip,.cleanPreview .monitor>.transport{display:none!important}
+#stagePage.cleanPreview .monitor{grid-template-rows:minmax(0,1fr)}
+.transport #mute{color:var(--ink);padding-inline:7px}
+.transport #mute[aria-pressed=true]{color:var(--muted);opacity:.58}
+.monitor #expandPreview{display:inline-grid;place-items:center;padding-inline:6px}
+#inspector .inspectorSlider{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:6px;min-width:0}
+#inspector .inspectorSlider input{width:100%;min-width:0;margin:0;padding:0}
+#inspector .inspectorSlider output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+#inspector .inspectorSlider button{grid-column:2;font-size:11px;padding:1px 4px}
+#inspector :is(.duo,.trip):has(.inspectorSlider){grid-template-columns:minmax(0,1fr)}
+#inspector input[hidden]{display:none!important}
+#inspector .rangeField output{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* 数值字段过去给数字框预留了 90px。标签按文字取宽，轨道使用整行剩下的空间。 */
+/* 属性重绘会主动还原滚动位置，关闭浏览器二次锚定，连续滚动时滑杆保持在指针下。 */
+#inspector{container-type:inline-size;overflow-anchor:none}
+#inspector label:has(>.inspectorSlider input[type=range]){
+ grid-template-columns:fit-content(7em) minmax(0,1fr);
+ column-gap:8px;
+}
+#inspector .rangeField{grid-template-columns:fit-content(7em) minmax(0,1fr) max-content}
+#inspector .inspectorSlider{align-self:center}
+#shotSettings #inspector input[type=range]:not([hidden]){
+ appearance:none;display:block;width:100%;min-width:0;height:26px;margin:0;padding:0;
+ background:transparent;border:0;box-shadow:none;cursor:pointer;
+ --slider-track:color-mix(in srgb,var(--ink) 42%,var(--surface));
+}
+#inspector input[type=range]::-webkit-slider-runnable-track{
+ height:3px;border-radius:3px;background:var(--slider-track);
+}
+#inspector input[type=range]::-webkit-slider-thumb{
+ appearance:none;width:11px;height:11px;margin-top:-4px;border-radius:50%;background:var(--lime);
+}
+#inspector input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--slider-track)}
+#inspector input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--lime)}
+#inspector input[type=range]:is(:hover,:focus-visible){--slider-track:color-mix(in srgb,var(--ink) 64%,var(--surface))}
+#inspector input[type=range]:disabled{opacity:.45;cursor:default}
+/* 窄栏将读数放在名称右边，滑杆单独占下一行，保留微调行程。 */
+@container (max-width:300px){
+ #inspector label:has(>.inspectorSlider input[type=range]),#inspector :is(.rangeField,.speedRamp){
+  grid-template-columns:minmax(0,1fr) auto;row-gap:0;
+ }
+ #inspector .inspectorSlider{display:contents}
+ #inspector :is(.inspectorSlider,.rangeField,.speedRamp)>input[type=range]{grid-column:1/-1;grid-row:2}
+ #inspector :is(.inspectorSlider,.rangeField,.speedRamp)>output{grid-column:2;grid-row:1}
+}
+#shortcutHelp{display:inline-grid;place-items:center;min-width:30px;min-height:30px;padding:3px 6px}
+.shortcutList{margin:0}
+.shortcutList>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)}
+.shortcutList dd{margin:0;text-align:right}
+.shortcutList kbd{display:inline-block;padding:1px 5px;border:1px solid var(--border);border-radius:4px;font:12px system-ui,sans-serif}
+
+#previousDraftNotice{flex:none;font-size:11px;color:var(--warning)}
+
+#generationPage{overflow:auto;min-height:0;padding:clamp(10px,1.8vw,24px) 0}
+.generationDesk{max-width:1240px;margin-inline:auto;padding:0 clamp(4px,1.5vw,24px) 18px}
+.packPageHead,.packResultHead,.packMonitor figcaption,.packMonitorFoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.packPageHead{margin-bottom:18px;flex-wrap:wrap}
+.packPageHead h2{font-size:clamp(19px,2.1vw,27px);line-height:1.18;letter-spacing:-.035em;margin:0}
+#generationSelector{display:flex;align-items:center;gap:10px;min-width:0;margin:0;color:var(--muted)}
+#generationShot{width:min(42vw,21rem);margin:0;min-width:0;text-overflow:ellipsis}
+.packWorkspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(305px,1fr);gap:16px;align-items:stretch}
+.packMonitor,#generationBody,#generationResults{background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:0}
+.packMonitor{align-self:start;margin:0;overflow:hidden}
+.packMonitor figcaption,.packMonitorFoot{padding:12px 16px}
+.packMonitor figcaption strong,.packResultHead h3{font-size:15px;font-weight:650;margin:0;line-height:1.4}
+#packTime,#packLens{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.packPicture{aspect-ratio:16/9;width:100%;position:relative;display:grid;place-items:center;background:#111719;color:#d6dbd7}
+.packPicture img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+#packFrameStatus{font-size:13px}
+#packFrameButtons{display:inline-flex;padding:2px;gap:2px;border-radius:7px;background:var(--bg)}
+#packFrameButtons button{background:transparent;color:var(--muted);border:1px solid transparent;padding:3px 10px;min-height:28px;font-size:12px}
+#packFrameButtons button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--border)}
+#generationBody{display:flex;padding:16px 18px}
+#generationBody .generationPackForm{display:flex;flex:1;flex-direction:column;gap:10px}
+#generationBody .packPromptHead label{font-size:15px;font-weight:650;margin:0}
+#generationBody #packPrompt{flex:1 1 auto;height:148px;min-height:140px;padding:11px 13px;border-radius:8px;line-height:1.7;font-size:13px;scrollbar-width:thin}
+#generationBody .packImages{border-top:0}
+#generationBody .packFooter{margin-top:1px}
+#generationBody .packSubmit{min-height:36px;padding-inline:16px}
+#generationResults{margin-top:16px;padding:14px 18px}
+.packResultHead{margin-bottom:10px}.packResultHead button{font-size:12px}
+#generationVersions{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.packVersionRow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--border);padding:7px 0}
+.packVersionRow:last-child{padding-bottom:0}
+.packVersionRow strong{font-size:13px;color:var(--ink);font-weight:550;flex:1}
+.packVersionRow :is(button,a){font:inherit;line-height:1.4;padding:5px 9px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--ink);text-decoration:none}
+.packVersionRow a{border-color:var(--border)}.packVersionRow :is(button,a):hover{background:var(--bg)}
+.generationDesk :is(a,button,select,summary):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:780px){.packWorkspace{grid-template-columns:minmax(0,1fr)}.packPageHead{gap:8px}.packPageHead h2{font-size:20px}#generationShot{width:min(54vw,21rem)}#generationBody #packPrompt{flex:none;height:150px}.packMonitorFoot{padding:8px 12px}}
+@media(max-width:480px){.generationDesk{padding-inline:0}.packPageHead{align-items:flex-start}.packPageHead h2{width:100%}#generationSelector{width:100%}#generationShot{width:auto;flex:1}.packWorkspace{gap:12px}#generationBody,#generationResults{padding:12px}.packVersionRow{gap:4px}}

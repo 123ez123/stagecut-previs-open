@@ -1,0 +1,82 @@
+/* 预览和检查器共用上半区；时间线独立占下半区，与三维画幅无关。 */
+#stagePage .workspace.splitDesk {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  min-height:0;
+  min-width:0;
+}
+.splitDesk .deskUpper {
+  display:flex;
+  align-items:stretch;
+  flex:none;
+  min-width:0;
+  min-height:0;
+}
+.splitDesk .deskUpper > :is(.monitor,#shotSettings,#shotIndex),
+#stagePage .splitDesk > .timeline {
+  flex:none;
+  min-width:0;
+  min-height:0;
+}
+#stagePage .splitDesk .monitor,
+#stagePage .splitDesk #shotSettings,
+#stagePage .splitDesk #shotIndex,
+#stagePage .splitDesk > .timeline {
+  border-radius:7px;
+}
+#stagePage .splitDesk > .timeline {
+  overflow:auto;
+  scrollbar-width:thin;
+  overscroll-behavior:contain;
+}
+#stagePage .splitDesk #voiceTrack {
+  max-height:calc(var(--audio-height,76px) + var(--extra-lanes,0px));
+}
+#stagePage .splitDesk .deskUpper[data-mode="single"] {
+  display:grid;
+  grid-template:"monitor" minmax(0,1fr) / minmax(0,1fr);
+}
+.splitDesk .deskDivider {
+  position:relative;
+  flex:none;
+  touch-action:none;
+  user-select:none;
+  outline-offset:-1px;
+}
+.deskColDivider {cursor:col-resize}
+.deskRowDivider {cursor:row-resize}
+.deskDivider::before {
+  content:"";
+  position:absolute;
+  border-radius:5px;
+  background:var(--muted);
+  opacity:.34;
+  transition:opacity .12s,background-color .12s;
+}
+.deskColDivider::before {width:2px;height:27px;left:calc(50% - 1px);top:calc(50% - 13px)}
+.deskRowDivider::before {height:2px;width:34px;top:calc(50% - 1px);left:calc(50% - 17px)}
+.deskDivider:is(:hover,:focus-visible,:active)::before {opacity:1;background:var(--lime)}
+.deskDivider:focus-visible {outline:1px solid var(--lime);border-radius:3px}
+@media(max-height:460px){
+  #stagePage .splitDesk #voiceTrack {max-height:calc(42px + var(--extra-lanes,0px))}
+}
+
+/* 横屏小窗口把导航排回一行，给真实画面留下高度。 */
+@media(min-width:540px) and (max-width:720px) and (max-height:460px) {
+  body:has(#stagePage:not([hidden])) header {
+    display:flex;
+    gap:5px;
+    min-height:34px;
+    height:34px;
+    padding:1px 8px;
+  }
+  body:has(#stagePage:not([hidden])) header nav {display:flex;width:auto}
+  body:has(#stagePage:not([hidden])) header button,
+  body:has(#stagePage:not([hidden])) header summary {font-size:11px;padding:3px 5px}
+  body:has(#stagePage:not([hidden])) .titlebar {min-height:20px;height:20px;padding:0}
+  body:has(#stagePage:not([hidden])) .titlebar>div {display:flex;align-items:center}
+  body:has(#stagePage:not([hidden])) .titlebar h1 {font-size:12px}
+  #stagePage:not([hidden])~footer {height:0;min-height:0;padding:0;overflow:hidden}
+  #stagePage .splitDesk .monitor :is(.strip,.transport) {min-height:28px;padding-block:1px}
+}

@@ -1,0 +1,78 @@
+/* 操作反馈、内容切换和浮层使用同一条曲线。拖动与尺标依旧直接跟随输入。 */
+:root{
+ --ui-ease:cubic-bezier(.2,.75,.25,1);
+ --ui-press:95ms;--ui-swap:145ms;--ui-surface:185ms;
+ --ui-travel:6px;
+}
+:where(button,summary,a,[role=button],input[type=range]){touch-action:manipulation}
+:where(button,summary,a,[role=button],input,select,textarea):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button::after,summary::after{pointer-events:none}
+:where(header,.monitor,.timeline,#shotSettings,.library,dialog,#scriptPage,#reviewPage,.singleShot,.voicePreview) :where(button:not(:disabled),summary,.tileOpen){
+ transition:transform var(--ui-press) var(--ui-ease);
+}
+:where(header,.monitor,.timeline,#shotSettings,.library,dialog,#scriptPage,#reviewPage,.singleShot,.voicePreview) :where(button:not(:disabled):active,summary:active){
+ transform:translateY(1px);
+}
+:where([data-ui-enter],.voicePreview #result:not([hidden])){animation:stagecutFade var(--ui-swap) var(--ui-ease) both}
+@keyframes stagecutFade{from{opacity:.72}to{opacity:1}}
+@keyframes stagecutReveal{
+ from{opacity:.72;transform:translateY(var(--ui-travel))}
+ to{opacity:1;transform:translateY(0)}
+}
+/* 浮层关闭时立即交还键盘和鼠标。顶层只留下很短的退出过渡。 */
+:where(dialog){overscroll-behavior:contain}
+@supports (transition-behavior:allow-discrete){
+ dialog{
+  opacity:0;transform:translateY(var(--ui-travel)) scale(.99);
+  transition:opacity var(--ui-swap) var(--ui-ease),transform var(--ui-surface) var(--ui-ease),
+    display var(--ui-surface) allow-discrete,overlay var(--ui-surface) allow-discrete;
+ }
+ dialog[open]{opacity:1;transform:none}
+ dialog:not([open]),dialog:not([open])::backdrop{pointer-events:none}
+ @starting-style{dialog[open]{opacity:0;transform:translateY(var(--ui-travel)) scale(.99)}}
+ dialog::backdrop{
+  background-color:#0000;
+  transition:background-color var(--ui-surface) var(--ui-ease),display var(--ui-surface) allow-discrete,overlay var(--ui-surface) allow-discrete;
+ }
+ dialog[open]::backdrop{background-color:#0008}
+ @starting-style{dialog[open]::backdrop{background-color:#0000}}
+}
+details[open]>:is(.tileMenu,.projectMenu>div,.reviewOverflow>div){animation:stagecutReveal var(--ui-swap) var(--ui-ease) both}
+details[open]>:is(.sheetBody,#readinessRows){animation:stagecutFade var(--ui-swap) var(--ui-ease) both}
+:where(.projectMenu,.projectTile details,.episodeRow details)>:is(div,.tileMenu){transform-origin:top right}
+:where(#time,#partialTime,#saved,#taskClock,#taskCount,#singlePercent,.outlineClock,[id$=Value]){font-variant-numeric:tabular-nums}
+.uiProgress{position:relative;width:100%;height:6px;overflow:hidden;border-radius:8px;background:var(--border)}
+.uiProgress::before{
+ content:"";position:absolute;inset:0;background:var(--lime);border-radius:inherit;transform-origin:left center;
+ transform:scaleX(var(--ui-progress,0));transition:transform var(--ui-surface) var(--ui-ease);
+}
+.uiProgress[data-measuring="false"]::before{
+ opacity:.65;inset-inline-end:72%;transform:translateX(128%);animation:stagecutProgress 1.35s var(--ui-ease) 2;
+}
+@keyframes stagecutProgress{from{transform:translateX(-100%)}to{transform:translateX(357%)}}
+.connectionFeedback>.uiProgress{margin-top:5px}
+.uiProgress>progress{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;opacity:0;pointer-events:none}
+:where(#reviewList,#planSheet)>.uiDeferred{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.skipEditor{position:fixed;inset:8px auto auto 8px;z-index:100;padding:7px 11px;background:var(--surface);color:var(--ink);border-radius:6px}
+.skipEditor:not(:focus){clip-path:inset(50%);pointer-events:none}
+body:is(.inLibrary,.singleShotHome) .skipEditor{display:none}
+@media(prefers-reduced-motion:reduce){
+ :root{--ui-press:0ms;--ui-swap:0ms;--ui-surface:0ms;--ui-travel:0px}
+ :where([data-ui-enter],.voicePreview #result:not([hidden])),details[open]>:is(.tileMenu,.sheetBody,.projectMenu>div,.reviewOverflow>div,#readinessRows){animation:none}
+ .uiProgress[data-measuring="false"]::before{animation:none}
+ :where(button,summary):active{transform:none!important}
+ .workRobot[data-working="true"],.workRobot[data-working="true"] b{animation:none}
+}
+
+#workReadiness{display:block}
+#workReadiness summary{cursor:pointer;font-weight:600}
+#workReadiness p{margin:6px 0}
+.reviewOverflow{position:relative}
+.reviewOverflow summary{cursor:pointer;padding:5px 8px}
+.reviewOverflow>div{position:absolute;inset:100% 0 auto auto;z-index:4;display:grid;gap:4px;width:max-content;max-width:calc(100vw - 40px);padding:6px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.reviewOverflow button{text-align:left}
+
+@media(max-width:560px){
+ #nav{gap:2px}
+ #nav>button{padding-inline:5px;white-space:nowrap}
+}

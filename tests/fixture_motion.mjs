@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {inheritedFixture,fixturePose,setFixtureKey} from '../程序/fixture-motion.js';
+const shots=['a','a','a','b'].map((scene,i)=>({id:String(i),scene,frames:25})),p={shots},id='座垫';
+setFixtureKey(p,shots[0],id,6,[0,0,0],true);
+setFixtureKey(p,shots[0],id,18,[2,0,0],true);
+assert.equal(fixturePose(shots[0].fixtureKeys[id],.5)[1],1);
+assert.equal(inheritedFixture(p,shots[2],id)[0][1],2);
+assert.equal(inheritedFixture(p,shots[3],id),null);
+setFixtureKey(p,shots[1],id,24,[3,0,0],false);
+assert.equal(shots[1].fixtureKeys[id][0][1],2);
+assert.equal(inheritedFixture(p,shots[2],id),null);
+console.log('坐垫留帧、滑动、随剪点保留落位及转场清除通过。');

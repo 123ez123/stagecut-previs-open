@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {BoxGeometry,Group,Mesh,MeshBasicMaterial,PerspectiveCamera} from '../程序/node_modules/three/build/three.module.js';
+import {floorReference,readFloorMark,fitFreshFloorMark} from '../程序/floor-mark-coverage.js';
+const mark={id:'stop',name:'起跑线',kind:'标线',w:2,h:.01,d:.12};
+const set=new Group(),line=new Group(),obstacle=new Mesh(new BoxGeometry(3,3,.1),new MeshBasicMaterial());
+line.userData.fixture=mark.id;set.add(line,obstacle);obstacle.position.set(0,1,1.5);
+const cam=new PerspectiveCamera(46,16/9,.02,100);cam.position.set(0,1.8,4);cam.lookAt(0,0,0);cam.updateMatrixWorld();set.updateMatrixWorld(true);
+const stage={set,cam,cast:{}};
+assert.equal(readFloorMark(stage,mark),0);obstacle.visible=false;assert.equal(readFloorMark(stage,mark),1);
+const p={sets:[{id:'场',blocks:[mark]}]},s={scene:'场',scale:'全景',directorCard:{},directorCamera:true,viewSubject:'赛车与起跑线',move:'固定'};
+assert.equal(floorReference(p,s),mark);assert.equal(floorReference(p,{...s,viewSubject:'坐席'}),null);
+assert.equal(fitFreshFloorMark(p,{...s,repairLocks:{camera:true}},stage),false);
+assert.equal(fitFreshFloorMark(p,{...s,move:'拉远'},stage),false);
+console.log('通过：取地面线的真实长边、辨出遮挡、保护锁定与拉远镜头。');

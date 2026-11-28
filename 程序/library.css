@@ -1,0 +1,61 @@
+body.inLibrary main.library{width:min(1376px,100%);padding:0 clamp(18px,4vw,58px) 56px}
+.library .libTop{min-height:68px}.library .brandHome{font-size:16px;letter-spacing:.02em}
+.library .libBar{margin:clamp(28px,4vw,54px) 0 20px;gap:8px}
+.library h1{font-size:clamp(26px,3.8vw,39px);font-weight:650;letter-spacing:-.045em;line-height:1.2;min-width:0;max-width:100%;overflow-wrap:anywhere;text-wrap:pretty}
+.library h1:focus{outline:none}.library #libraryHeading:focus-visible{outline:2px solid var(--lime)}
+.library .libBar input[type=search]{padding:7px 11px;width:clamp(130px,17vw,205px);border-radius:8px}
+.library :is(button,summary,a){touch-action:manipulation}
+.library .libBar button[aria-label="＋ 新建项目"],.library .libBar button[aria-label="＋ 新建作品"]{background:var(--ink);color:var(--bg);font-weight:600;border-color:var(--ink)}
+.library .projectGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr));gap:clamp(12px,1.65vw,23px)}
+.library .projectTile{border:0;background:transparent;border-radius:10px}
+.library .tileOpen{display:grid;background:transparent;min-width:0;padding:0;gap:0;border-radius:9px;color:var(--ink);text-decoration:none}
+.library .tileArt{width:100%;aspect-ratio:16/9;border:1px solid var(--border);border-radius:9px;background:linear-gradient(125deg,color-mix(in srgb,var(--surface) 86%,var(--ink)),var(--surface));overflow:hidden}
+.library .tileArt svg{width:44px;opacity:.8}.library .tileOpen:hover .tileArt{border-color:var(--muted)}.library .tileArt img{display:block;width:100%;height:100%;object-fit:cover}
+.library .tileOpen>b{display:block;font-size:15px;font-weight:640;padding:9px 2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.library .tileOpen>b i{display:inline-block;vertical-align:.06em;margin-right:6px;width:7px;height:7px}
+.library .tileMeta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px 0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.library .projectTile summary,.library .episodeRow summary{display:grid;place-items:center;min-width:29px;min-height:29px;padding:0 6px;border-radius:7px;cursor:pointer}
+.library .projectTile summary{background:var(--surface);box-shadow:0 1px 3px #0002}
+.library .tileMenu{min-width:155px;padding:5px;z-index:5}.library .tileMenu>button{border-radius:5px}.library .tileMenu button:hover{background:var(--bg)}
+.library .tileMenu .libPalette{justify-content:space-around}.library .libPalette button{border-radius:50%;min-width:21px;min-height:21px}.library .libPalette button[aria-pressed=true]{outline:1px solid currentColor;outline-offset:-2px}
+.library .listView{grid-template-columns:minmax(0,1fr);gap:0}
+.library .listView .projectTile{border-bottom:1px solid var(--border);border-radius:0}
+.library .listView .tileOpen{grid-template-columns:78px minmax(0,1fr) minmax(124px,18%);align-items:center;gap:14px;padding:8px 49px 8px 2px}
+.library .listView .tileOpen>b,.library .listView .tileMeta{padding:0}
+.library .listView .tileArt svg{width:28px}.library .listView .projectTile details{top:50%;transform:translateY(-50%)}
+.library .createTile,.library .libEmpty{width:100%;min-height:112px;border:1px dashed var(--border);border-radius:10px;color:var(--muted);background:transparent;display:grid;place-items:center;text-align:center;aspect-ratio:auto}
+.library .createTile{height:clamp(128px,17vw,190px);color:var(--ink)}.library .createTile:hover{background:var(--surface);border-color:var(--muted)}
+.library .libEmpty[hidden]{display:none}
+.library .projectBible{min-height:65px;padding:14px 18px;background:var(--surface);border-radius:10px}
+.library .episodeRow>a{min-width:0;color:var(--ink)}.library .episodeRow>a>b{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.library .episodeRow>a>small,.library .episodeRow>a>span{flex:none;font-variant-numeric:tabular-nums}
+.library .episodeRow>a:hover,.library .projectBible:hover{border-color:var(--muted)}
+.librarySkip{position:fixed;top:5px;left:7px;z-index:100;padding:6px 10px;border-radius:5px;background:var(--surface);color:var(--ink);transform:translateY(-160%)}.librarySkip:focus{transform:translateY(0)}
+.library :is(a,button,summary,select,input):focus-visible,.inLibrary #dialog :is(input,button,textarea):focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.libDialogActions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.inLibrary #dlgBody{overflow-wrap:anywhere}.inLibrary dialog{overscroll-behavior:contain}
+@media(max-width:660px){.library .libBar h1{flex:0 0 100%}.library .projectGrid:not(.listView){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.library .libBar button,.library .libBar select{min-height:34px}.library .libBar input[type=search]{flex:1;min-width:110px}.library .listView .tileOpen{grid-template-columns:58px minmax(0,1fr);gap:0 10px}.library .listView .tileArt{grid-row:span 2}.library .listView .tileMeta{grid-column:2}.library .projectBible small{max-width:125px;text-align:right}}
+@media(prefers-reduced-motion:reduce){.library *{scroll-behavior:auto}}
+.library .episodeList{grid-template-columns:minmax(0,1fr)}.library .episodeRow{min-width:0}
+
+#libraryHome .clearProjectFilters,.libEmpty .clearProjectFilters{margin-inline-start:10px;color:var(--ink);font-size:12px}
+
+.library .tileMenu{width:min(232px,calc(100vw - 30px));padding:7px;border-radius:12px;box-shadow:0 10px 28px #0006}
+.library .tileMenu>button{min-height:35px;padding:7px 10px}
+.library .projectTile details[open],.library .episodeRow details[open]{z-index:6}
+.library .projectMenuTags{padding:7px 8px 5px;border-top:1px solid var(--border);margin-top:4px}
+.library .projectMenuTags small{color:var(--muted);font-size:11px}
+.library .tileMenu .libPalette{justify-content:space-between;flex-wrap:wrap;gap:2px;margin-top:4px}
+.library .tileMenu .libPalette button{min-width:28px;min-height:28px}
+.library .projectMenuRemove{border-top:1px solid var(--border);margin-top:4px}
+.library .projectTile:nth-child(odd) .tileMenu{max-width:calc(100vw - 38px)}
+.libNameForm{display:grid;gap:12px}.libNameForm input{margin:0}.libNameForm p:empty{display:none}.libNameForm button{justify-self:end}
+.library .libraryAdd{display:grid;place-items:center;min-height:54px;width:100%;border:1px dashed var(--border);border-radius:9px;background:transparent;color:var(--muted);font-size:26px;line-height:1}
+.library .libraryAdd:hover,.library .libraryAdd:focus-visible{border-color:var(--lime);background:var(--surface);color:var(--lime)}
+.library .projectAdd,.library .episodeGrid .episodeAdd{height:auto;aspect-ratio:16/9;align-self:start}
+.library .episodeSize{width:100px;margin:0;accent-color:var(--lime)}
+.library .episodeRow .episodeArt{display:none}
+.library .episodeGrid{grid-template-columns:repeat(auto-fill,min(100%,var(--episode-width,220px)));gap:14px}
+.library .episodeGrid .episodeRow>a{display:grid;padding:0;border:0;gap:8px}
+.library .episodeGrid .episodeArt{display:grid;font-size:24px;color:var(--muted)}
+.library .episodeGrid .episodeRow>a :is(small,span){display:none}
+.library .episodeGrid .episodeRow>a>b{padding:0 3px 4px}
+@media(max-width:660px){.library .projectGrid:not(.listView) .projectTile:nth-child(odd) .tileMenu{left:0;right:auto}}

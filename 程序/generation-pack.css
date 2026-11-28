@@ -1,0 +1,23 @@
+.generationPackForm{display:grid;gap:12px;min-width:0;color:var(--ink)}
+.generationPackForm label,.generationPackForm summary{color:var(--ink);font-size:13px}
+.generationPackForm :is(button,summary){touch-action:manipulation}
+.generationPackForm :is(button,summary,select,textarea,input):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.generationPackForm .packPromptHead,.generationPackForm .packFooter{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.generationPackForm .packPromptHead label{font-weight:600}
+.generationPackForm .packReset{padding:3px 8px;font-size:12px}
+.generationPackForm textarea{width:100%;min-width:0;box-sizing:border-box;margin:0;resize:vertical;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px}
+.generationPackForm .packImages{margin:0;border-block:1px solid var(--border);padding-block:3px}
+.generationPackForm summary{font-weight:580;cursor:pointer;padding:8px 2px}
+.generationPackForm .packCount{color:var(--muted);font-variant-numeric:tabular-nums}
+.generationPackForm .packImageTools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:8px 0}
+.generationPackForm .packImageTools label{display:grid;gap:4px;flex:1 1 130px;min-width:0}
+.generationPackForm select{width:100%;min-width:0;max-width:100%;color:var(--ink);background-color:var(--bg)}
+.generationPackForm .packUploads{display:grid;gap:4px;padding:0;margin:0;list-style:none}
+.generationPackForm li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 0}
+.generationPackForm li span,.generationPackForm .packExisting span{overflow-wrap:anywhere}
+.generationPackForm li img{display:block;width:48px;height:36px;object-fit:cover;border-radius:4px}
+.generationPackForm .packExisting label,.generationPackForm .packDialogue{display:flex;align-items:center;gap:7px;margin:0;padding-block:5px}
+.generationPackForm input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--lime)}
+.generationPackForm .packSubmit{margin-inline-start:auto}
+.generationPackForm .packNotice{margin:0;overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
+.generationPackForm .packNotice:empty{display:none}
